@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu — Umami Don · Funchal, Madeira</title>
+<meta name="description" content="O menu do Umami Don — sushi de fusão, bao, ramen, bowls e sando. Rua dos Aranhas 16, Funchal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --washi:#DDD7CE; --ink:#2a1410; --sumi:#3a0f0f;
+    --urushi:#D0381A; --urushi-deep:#4B1314; --ai:#4B1314; --gold:#e6b24a;
+    --line:rgba(42,20,16,.14);
+    --max:900px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--washi);color:var(--ink);font-family:'Quicksand',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a,button,input,select,textarea{font-family:'Quicksand',sans-serif}
+  h1,h2,h3{font-family:'Quicksand',sans-serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+  a{color:inherit}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:200;background:color-mix(in srgb,var(--washi) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:var(--max);margin:0 auto;padding:0 28px}
+  .brand{display:flex;align-items:center;text-decoration:none}
+  .brand img{height:26px;width:auto;display:block}
+  .back{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#6a5f52;text-decoration:none;transition:color .25s}
+  .back:hover{color:var(--urushi)}
+
+  .menu-head{padding:120px 0 16px;text-align:center}
+  .menu-head .eyebrow{font-size:.78rem;letter-spacing:.3em;text-transform:uppercase;color:var(--urushi);font-weight:600}
+  .menu-head h1{font-size:clamp(2.4rem,6.5vw,4rem);margin-top:12px}
+  .menu-head p{color:#6a5f52;margin-top:14px;font-size:1.02rem;max-width:50ch;margin-inline:auto}
+
+  .cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:16px 0;position:sticky;top:70px;background:var(--washi);border-bottom:1px solid var(--line);z-index:100}
+  .cats a{font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#6a5f52;border:1px solid var(--line);padding:8px 14px;border-radius:4px;transition:background .25s,color .25s,border-color .25s;white-space:nowrap}
+  .cats a:hover{background:var(--urushi);color:#fff;border-color:var(--urushi)}
+  @media (max-width:640px){
+    .cats{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:12px 28px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .cats::-webkit-scrollbar{display:none}
+  }
+
+  .cat{padding:52px 0 8px;scroll-margin-top:150px}
+  .cat h2{font-size:clamp(1.7rem,4vw,2.4rem);display:flex;align-items:baseline;gap:14px}
+  .cat h2 .idx{font-family:'Quicksand',sans-serif;font-size:1rem;color:var(--urushi);font-weight:700;background:rgba(193,39,45,.1);padding:3px 9px;border-radius:3px}
+  .cat .sub{color:#6a5f52;font-size:.94rem;margin-top:8px;max-width:56ch}
+  .items{margin-top:26px}
+  .item{display:flex;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid rgba(23,19,16,.07)}
+  .item .n{flex:none;max-width:70%}
+  .item .n h3{font-family:'Quicksand',sans-serif;font-weight:600;font-size:1.02rem}
+  .item .n p{color:#6a5f52;font-size:.88rem;margin-top:2px;font-weight:400}
+  .item .dots{flex:1;border-bottom:1px dotted rgba(23,19,16,.28);transform:translateY(-4px)}
+  .item .price{flex:none;font-family:'Quicksand',sans-serif;color:var(--urushi);font-size:1.02rem;font-weight:600;white-space:nowrap}
+  .item .tag{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;background:var(--ai);color:#fff;padding:2px 7px;border-radius:3px;margin-left:8px;vertical-align:middle}
+  .item .tag.veg{background:#4a7c3f}
+
+  .note-box{background:#fff;border:1px solid var(--line);border-left:3px solid var(--urushi);border-radius:6px;padding:20px 24px;margin:28px 0;color:#5a5048;font-size:.92rem;line-height:1.7}
+  .note-box b{color:var(--ink)}
+
+  .disclaimer{background:rgba(23,19,16,.04);border-radius:6px;padding:20px 24px;margin:44px 0 0;color:#6a5f52;font-size:.88rem;line-height:1.7}
+  .disclaimer b{color:var(--ink)}
+
+  footer{background:var(--sumi);color:var(--washi);padding:44px 0 36px;margin-top:56px;text-align:center}
+  footer .fbrand{font-family:'Quicksand',sans-serif;font-size:1.4rem;font-weight:700}
+  footer .fbrand span{color:var(--urushi)}
+  footer .fmeta{color:rgba(245,240,230,.6);font-size:.85rem;margin-top:10px}
+  footer a{color:var(--gold);text-decoration:none}
+  .btn{display:inline-block;padding:13px 26px;border-radius:4px;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--urushi);color:#fff;transition:background .25s,transform .2s;margin-top:20px}
+  .btn:hover{background:var(--urushi-deep);transform:translateY(-2px)}
+
+  .reveal-up{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .reveal-up.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.reveal-up{transition:none!important;opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html" class="brand" aria-label="Umami Don"><img src="logo_umamidon.png" alt="Umami Don"></a>
+    <a href="index.html" class="back">← <span class="i18n" data-pt="Voltar ao site" data-en="Back to site">Voltar ao site</span></a>
+  </nav>
+</header>
+
+<div class="wrap">
+  <div class="menu-head">
+    <div class="eyebrow i18n" data-pt="O nosso menu" data-en="Our menu">O nosso menu</div>
+    <h1>Umami Don</h1>
+    <p class="i18n" data-pt="Sushi de fusão, bao, ramen e bowls — cozinha japonesa com alma, no coração do Funchal." data-en="Fusion sushi, bao, ramen and bowls — Japanese cooking with soul, in the heart of Funchal.">Sushi de fusão, bao, ramen e bowls — cozinha japonesa com alma, no coração do Funchal.</p>
+  </div>
+
+  <nav class="cats">
+    <a href="#almoco" class="i18n" data-pt="Menu almoço" data-en="Lunch menu">Menu almoço</a>
+    <a href="#hajimari" class="i18n" data-pt="Hajimari" data-en="Hajimari">Hajimari</a>
+    <a href="#bao" class="i18n" data-pt="Bao & Sando" data-en="Bao & Sando">Bao &amp; Sando</a>
+    <a href="#sushi" class="i18n" data-pt="Sushi" data-en="Sushi">Sushi</a>
+    <a href="#bowls" class="i18n" data-pt="Bowls" data-en="Bowls">Bowls</a>
+    <a href="#ramen" class="i18n" data-pt="Ramen" data-en="Ramen">Ramen</a>
+    <a href="#doces" class="i18n" data-pt="Doces" data-en="Sweets">Doces</a>
+    <a href="#bebidas" class="i18n" data-pt="Bebidas" data-en="Drinks">Bebidas</a>
+  </nav>
+
+  <!-- MENU ALMOÇO -->
+  <section class="cat" id="almoco">
+    <h2 class="reveal-up"><span class="idx">01</span><span class="i18n" data-pt="Menu almoço" data-en="Lunch menu">Menu almoço</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Servido ao almoço, todos os dias — incluindo domingo." data-en="Served at lunch, every day — Sundays included.">Servido ao almoço, todos os dias — incluindo domingo.</div>
+    <div class="note-box reveal-up">
+      <b class="i18n" data-pt="Todos os menus de almoço incluem:" data-en="Every lunch menu includes:">Todos os menus de almoço incluem:</b>
+      <span class="i18n" data-pt="1 entrada (ebi no harumaki, gyozas de legumes, miso shiro ou sugestão do dia) e 1 bebida (limonada da casa, água, chá do dia, copo de vinho ou cerveja)." data-en="1 starter (ebi no harumaki, vegetable gyoza, miso shiro or the day's suggestion) and 1 drink (house lemonade, water, tea of the day, glass of wine or beer).">1 entrada (ebi no harumaki, gyozas de legumes, miso shiro ou sugestão do dia) e 1 bebida (limonada da casa, água, chá do dia, copo de vinho ou cerveja).</span>
+    </div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu sushi tradicional" data-en="Traditional sushi menu">Menu sushi tradicional</h3><p class="i18n" data-pt="2 peças de sashimi + 16 peças de sushi tradicional (hossomaki e nigiri)." data-en="2 sashimi + 16 traditional sushi pieces (hossomaki and nigiri).">2 peças de sashimi + 16 peças de sushi tradicional (hossomaki e nigiri).</p></div><div class="dots"></div><div class="price">€14,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu sushi de fusão" data-en="Fusion sushi menu">Menu sushi de fusão</h3><p class="i18n" data-pt="16 peças de sushi de fusão." data-en="16 fusion sushi pieces.">16 peças de sushi de fusão.</p></div><div class="dots"></div><div class="price">€15,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu sashimi & fusão" data-en="Sashimi & fusion menu">Menu sashimi &amp; fusão</h3><p class="i18n" data-pt="4 peças de sashimi + 16 peças de sushi de fusão." data-en="4 sashimi + 16 fusion sushi pieces.">4 peças de sashimi + 16 peças de sushi de fusão.</p></div><div class="dots"></div><div class="price">€17,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu ramen" data-en="Ramen menu">Menu ramen</h3><p class="i18n" data-pt="Escolha qualquer ramen da carta." data-en="Choose any ramen from the menu.">Escolha qualquer ramen da carta.</p></div><div class="dots"></div><div class="price">€15,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu bowl" data-en="Bowl menu">Menu bowl</h3><p class="i18n" data-pt="Escolha ou monte o seu bowl." data-en="Choose or build your own bowl.">Escolha ou monte o seu bowl.</p></div><div class="dots"></div><div class="price">€15,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Menu sando" data-en="Sando menu">Menu sando</h3><p class="i18n" data-pt="Escolha qualquer sando." data-en="Choose any sando.">Escolha qualquer sando.</p></div><div class="dots"></div><div class="price">€13,90</div></div>
+    </div>
+  </section>
+
+  <!-- HAJIMARI -->
+  <section class="cat" id="hajimari">
+    <h2 class="reveal-up"><span class="idx">02</span><span class="i18n" data-pt="Hajimari — o começo" data-en="Hajimari — the beginning">Hajimari — o começo</span></h2>
+    <div class="sub reveal-up i18n" data-pt="As entradas que abrem a refeição." data-en="The starters that open the meal.">As entradas que abrem a refeição.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3>Ebi no harumaki</h3><p class="i18n" data-pt="Crepe estaladiço de camarão." data-en="Crispy shrimp spring roll.">Crepe estaladiço de camarão.</p></div><div class="dots"></div><div class="price">€6,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Harumaki de legumes" data-en="Vegetable harumaki">Harumaki de legumes<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Crepe estaladiço de legumes." data-en="Crispy vegetable spring roll.">Crepe estaladiço de legumes.</p></div><div class="dots"></div><div class="price">€5,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Gyoza de legumes" data-en="Vegetable gyoza">Gyoza de legumes<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Dumpling japonês, a vapor ou salteado." data-en="Japanese dumpling, steamed or pan-fried.">Dumpling japonês, a vapor ou salteado.</p></div><div class="dots"></div><div class="price">€6,20</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Gyoza de frango" data-en="Chicken gyoza">Gyoza de frango</h3><p class="i18n" data-pt="Crocante por fora, suculento por dentro." data-en="Crispy outside, juicy inside.">Crocante por fora, suculento por dentro.</p></div><div class="dots"></div><div class="price">€6,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Chicken karaage</h3><p class="i18n" data-pt="Frango frito à japonesa, com maionese picante." data-en="Japanese fried chicken with spicy mayo.">Frango frito à japonesa, com maionese picante.</p></div><div class="dots"></div><div class="price">€7,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Miso shiro</h3><p class="i18n" data-pt="Sopa de miso tradicional." data-en="Traditional miso soup.">Sopa de miso tradicional.</p></div><div class="dots"></div><div class="price">€3,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Edamame<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Vagens de soja com flor de sal." data-en="Soy pods with sea salt.">Vagens de soja com flor de sal.</p></div><div class="dots"></div><div class="price">€4,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Tataki de atum" data-en="Tuna tataki">Tataki de atum</h3><p class="i18n" data-pt="Crosta de sésamo, cebola caramelizada, rabanete, tomate cherry e molho teriyaki." data-en="Sesame crust, caramelised onion, radish, cherry tomato and teriyaki.">Crosta de sésamo, cebola caramelizada, rabanete, tomate cherry e molho teriyaki.</p></div><div class="dots"></div><div class="price">€11,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Korokke</h3><p class="i18n" data-pt="Croquete de batata, carne, queijo e legumes." data-en="Potato, meat, cheese and vegetable croquette.">Croquete de batata, carne, queijo e legumes.</p></div><div class="dots"></div><div class="price">€5,90</div></div>
+    </div>
+  </section>
+
+  <!-- BAO & SANDO -->
+  <section class="cat" id="bao">
+    <h2 class="reveal-up"><span class="idx">03</span><span class="i18n" data-pt="Bao & Sando" data-en="Bao & Sando">Bao &amp; Sando</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Pão fofo cozido a vapor e as nossas sanduíches japonesas." data-en="Fluffy steamed buns and our Japanese sandwiches.">Pão fofo cozido a vapor e as nossas sanduíches japonesas.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bao de camarão" data-en="Shrimp bao">Bao de camarão</h3><p class="i18n" data-pt="Camarão crocante, maionese jalapeño e legumes." data-en="Crispy shrimp, jalapeño mayo and vegetables.">Camarão crocante, maionese jalapeño e legumes.</p></div><div class="dots"></div><div class="price">€6,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bao de porco" data-en="Pork bao">Bao de porco</h3><p class="i18n" data-pt="Barriga de porco estufada, molho da casa." data-en="Braised pork belly, house sauce.">Barriga de porco estufada, molho da casa.</p></div><div class="dots"></div><div class="price">€6,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bao de frango" data-en="Chicken bao">Bao de frango</h3><p class="i18n" data-pt="Frango karaage e maionese japonesa." data-en="Karaage chicken and Japanese mayo.">Frango karaage e maionese japonesa.</p></div><div class="dots"></div><div class="price">€6,20</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bao de tofu" data-en="Tofu bao">Bao de tofu<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Tofu crocante e legumes marinados." data-en="Crispy tofu and marinated vegetables.">Tofu crocante e legumes marinados.</p></div><div class="dots"></div><div class="price">€6,20</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Sando de frango" data-en="Chicken sando">Sando de frango</h3><p class="i18n" data-pt="Pão de leite, frango panado, couve e molho tonkatsu." data-en="Milk bread, breaded chicken, cabbage and tonkatsu sauce.">Pão de leite, frango panado, couve e molho tonkatsu.</p></div><div class="dots"></div><div class="price">€10,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Sando de porco" data-en="Pork sando">Sando de porco</h3><p class="i18n" data-pt="Katsu de porco, couve e molho da casa." data-en="Pork katsu, cabbage and house sauce.">Katsu de porco, couve e molho da casa.</p></div><div class="dots"></div><div class="price">€11,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Sando vegetariano" data-en="Vegetarian sando">Sando vegetariano<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Tofu panado, legumes e maionese vegan." data-en="Breaded tofu, vegetables and vegan mayo.">Tofu panado, legumes e maionese vegan.</p></div><div class="dots"></div><div class="price">€10,50</div></div>
+    </div>
+  </section>
+
+  <!-- SUSHI -->
+  <section class="cat" id="sushi">
+    <h2 class="reveal-up"><span class="idx">04</span><span class="i18n" data-pt="Sushi & Combinados" data-en="Sushi & Platters">Sushi &amp; Combinados</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Do nigiri simples ao combinado de 50 peças para a mesa toda." data-en="From a simple nigiri to a 50-piece platter for the whole table.">Do nigiri simples ao combinado de 50 peças para a mesa toda.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Combinado 10 peças" data-en="10-piece platter">Combinado 10 peças</h3><p class="i18n" data-pt="Seleção de fusão da casa." data-en="House fusion selection.">Seleção de fusão da casa.</p></div><div class="dots"></div><div class="price">€11,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Combinado 16 peças" data-en="16-piece platter">Combinado 16 peças</h3></div><div class="dots"></div><div class="price">€16,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Combinado 20 peças" data-en="20-piece platter">Combinado 20 peças</h3></div><div class="dots"></div><div class="price">€21,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Combinado 32 peças" data-en="32-piece platter">Combinado 32 peças</h3><p class="i18n" data-pt="Para partilhar entre dois." data-en="To share between two.">Para partilhar entre dois.</p></div><div class="dots"></div><div class="price">€33,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Combinado 50 peças" data-en="50-piece platter">Combinado 50 peças</h3><p class="i18n" data-pt="A mesa inteira, sem discussão." data-en="The whole table, no debate.">A mesa inteira, sem discussão.</p></div><div class="dots"></div><div class="price">€49,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Umami hot</h3><p class="i18n" data-pt="Salmão e Filadélfia, flamejado." data-en="Salmon and Philadelphia, torched.">Salmão e Filadélfia, flamejado.</p></div><div class="dots"></div><div class="price">€9,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Natsumaki</h3><p class="i18n" data-pt="As nossas peças com amêndoa e Filadélfia." data-en="Our rolls with almond and Philadelphia.">As nossas peças com amêndoa e Filadélfia.</p></div><div class="dots"></div><div class="price">€9,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Sashimi de salmão" data-en="Salmon sashimi">Sashimi de salmão</h3><p class="i18n" data-pt="5 fatias." data-en="5 slices.">5 fatias.</p></div><div class="dots"></div><div class="price">€8,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Temaki" data-en="Temaki">Temaki</h3><p class="i18n" data-pt="Cone de alga e arroz — salmão, atum ou legumes." data-en="Seaweed and rice cone — salmon, tuna or vegetables.">Cone de alga e arroz — salmão, atum ou legumes.</p></div><div class="dots"></div><div class="price">€6,50</div></div>
+    </div>
+  </section>
+
+  <!-- BOWLS -->
+  <section class="cat" id="bowls">
+    <h2 class="reveal-up"><span class="idx">05</span><span class="i18n" data-pt="Bowls & Saladas" data-en="Bowls & Salads">Bowls &amp; Saladas</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Escolha um dos nossos, ou monte o seu do zero." data-en="Pick one of ours, or build your own from scratch.">Escolha um dos nossos, ou monte o seu do zero.</div>
+    <div class="note-box reveal-up">
+      <b class="i18n" data-pt="Monte o seu bowl — €14,70" data-en="Build your own bowl — €14.70">Monte o seu bowl — €14,70</b><br>
+      <span class="i18n" data-pt="Escolha a base, a proteína, até 5 acompanhamentos (manga, abacate, edamame, wakame, Filadélfia, tomate cherry, alho francês, milho doce, couve kimchi, couve roxa marinada, amêndoa, pepino, morango, ananás), o molho (sweet chilli, sésamo, yuzu, queijo da casa, maionese jalapeño ou japonesa) e os toppings (sésamo, cebolinho, tobiko, nori, furikake, cebola frita, batata doce frita, parmesão)." data-en="Choose your base, protein, up to 5 toppings (mango, avocado, edamame, wakame, Philadelphia, cherry tomato, leek, sweetcorn, kimchi cabbage, marinated red cabbage, almond, cucumber, strawberry, pineapple), a sauce (sweet chilli, sesame, yuzu, house cheese, jalapeño or Japanese mayo) and finishes (sesame, chives, tobiko, nori, furikake, fried onion, sweet potato crisps, parmesan).">Escolha a base, a proteína, até 5 acompanhamentos (manga, abacate, edamame, wakame, Filadélfia, tomate cherry, alho francês, milho doce, couve kimchi, couve roxa marinada, amêndoa, pepino, morango, ananás), o molho (sweet chilli, sésamo, yuzu, queijo da casa, maionese jalapeño ou japonesa) e os toppings (sésamo, cebolinho, tobiko, nori, furikake, cebola frita, batata doce frita, parmesão).</span>
+    </div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Poke de salmão" data-en="Salmon poke">Poke de salmão</h3><p class="i18n" data-pt="Arroz, salmão marinado, abacate, edamame e wakame." data-en="Rice, marinated salmon, avocado, edamame and wakame.">Arroz, salmão marinado, abacate, edamame e wakame.</p></div><div class="dots"></div><div class="price">€14,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Poke de atum" data-en="Tuna poke">Poke de atum</h3><p class="i18n" data-pt="Atum, manga, pepino e molho yuzu." data-en="Tuna, mango, cucumber and yuzu sauce.">Atum, manga, pepino e molho yuzu.</p></div><div class="dots"></div><div class="price">€15,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bowl de frango karaage" data-en="Karaage chicken bowl">Bowl de frango karaage</h3></div><div class="dots"></div><div class="price">€13,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Bowl vegetariano" data-en="Vegetarian bowl">Bowl vegetariano<span class="tag veg">Veg</span></h3><p class="i18n" data-pt="Tofu, legumes marinados e molho de sésamo." data-en="Tofu, marinated vegetables and sesame sauce.">Tofu, legumes marinados e molho de sésamo.</p></div><div class="dots"></div><div class="price">€12,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Salada wakame" data-en="Wakame salad">Salada wakame<span class="tag veg">Veg</span></h3></div><div class="dots"></div><div class="price">€5,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Salada de algas & pepino" data-en="Seaweed & cucumber salad">Salada de algas &amp; pepino<span class="tag veg">Veg</span></h3></div><div class="dots"></div><div class="price">€5,90</div></div>
+    </div>
+  </section>
+
+  <!-- RAMEN -->
+  <section class="cat" id="ramen">
+    <h2 class="reveal-up"><span class="idx">06</span><span class="i18n" data-pt="Ramen & Yakisoba" data-en="Ramen & Yakisoba">Ramen &amp; Yakisoba</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Caldos de porco, de frango e vegan — a fumegar, sempre." data-en="Pork, chicken and vegan broths — always steaming.">Caldos de porco, de frango e vegan — a fumegar, sempre.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Ramen de kimchi" data-en="Kimchi ramen">Ramen de kimchi</h3><p class="i18n" data-pt="Caldo de porco, kimchi, ovo marinado e cebolinho. O favorito da casa." data-en="Pork broth, kimchi, marinated egg and spring onion. The house favourite.">Caldo de porco, kimchi, ovo marinado e cebolinho. O favorito da casa.</p></div><div class="dots"></div><div class="price">€13,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Tonkotsu ramen</h3><p class="i18n" data-pt="Caldo de porco, barriga estufada, ovo e nori." data-en="Pork broth, braised belly, egg and nori.">Caldo de porco, barriga estufada, ovo e nori.</p></div><div class="dots"></div><div class="price">€13,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Ramen de frango" data-en="Chicken ramen">Ramen de frango</h3><p class="i18n" data-pt="Caldo de frango, karaage e legumes." data-en="Chicken broth, karaage and vegetables.">Caldo de frango, karaage e legumes.</p></div><div class="dots"></div><div class="price">€12,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Curry ramen" data-en="Curry ramen">Curry ramen</h3><p class="i18n" data-pt="Caldo de frango com curry japonês." data-en="Chicken broth with Japanese curry.">Caldo de frango com curry japonês.</p></div><div class="dots"></div><div class="price">€13,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Ramen vegan" data-en="Vegan ramen">Ramen vegan<span class="tag veg">Vegan</span></h3><p class="i18n" data-pt="Caldo de legumes, tofu, cogumelos e milho." data-en="Vegetable broth, tofu, mushrooms and corn.">Caldo de legumes, tofu, cogumelos e milho.</p></div><div class="dots"></div><div class="price">€12,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Yakisoba de camarão" data-en="Shrimp yakisoba">Yakisoba de camarão</h3><p class="i18n" data-pt="Massa japonesa salteada com camarão e legumes." data-en="Japanese noodles stir-fried with shrimp and vegetables.">Massa japonesa salteada com camarão e legumes.</p></div><div class="dots"></div><div class="price">€14,50</div></div>
+    </div>
+  </section>
+
+  <!-- DOCES -->
+  <section class="cat" id="doces">
+    <h2 class="reveal-up"><span class="idx">07</span><span class="i18n" data-pt="Doces" data-en="Sweets">Doces</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Para fechar bem." data-en="To finish properly.">Para fechar bem.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3>Cheesecake</h3><p class="i18n" data-pt="Da casa, com fruta da época." data-en="House-made, with seasonal fruit.">Da casa, com fruta da época.</p></div><div class="dots"></div><div class="price">€5,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Tiramisu</h3></div><div class="dots"></div><div class="price">€5,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Mochi</h3><p class="i18n" data-pt="Gelado japonês — sabores do dia." data-en="Japanese ice cream — flavours of the day.">Gelado japonês — sabores do dia.</p></div><div class="dots"></div><div class="price">€4,50</div></div>
+    </div>
+  </section>
+
+  <!-- BEBIDAS -->
+  <section class="cat" id="bebidas">
+    <h2 class="reveal-up"><span class="idx">08</span><span class="i18n" data-pt="Bebidas" data-en="Drinks">Bebidas</span></h2>
+    <div class="sub reveal-up i18n" data-pt="Sangria, cerveja japonesa, ramune, saké e a nossa limonada da casa." data-en="Sangria, Japanese beer, ramune, sake and our house lemonade.">Sangria, cerveja japonesa, ramune, saké e a nossa limonada da casa.</div>
+    <div class="items">
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Sangria da casa" data-en="House sangria">Sangria da casa</h3><p class="i18n" data-pt="Branca, tinta ou azul — jarro." data-en="White, red or blue — pitcher.">Branca, tinta ou azul — jarro.</p></div><div class="dots"></div><div class="price">€12,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Cerveja japonesa" data-en="Japanese beer">Cerveja japonesa</h3><p class="i18n" data-pt="Asahi ou Kirin." data-en="Asahi or Kirin.">Asahi ou Kirin.</p></div><div class="dots"></div><div class="price">€4,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Ramune</h3><p class="i18n" data-pt="Refrigerante japonês — 7 sabores." data-en="Japanese soda — 7 flavours.">Refrigerante japonês — 7 sabores.</p></div><div class="dots"></div><div class="price">€3,90</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Limonada da casa" data-en="House lemonade">Limonada da casa</h3></div><div class="dots"></div><div class="price">€3,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3>Mogu</h3><p class="i18n" data-pt="Bebida de fruta com pérolas — 5 sabores." data-en="Fruit drink with pearls — 5 flavours.">Bebida de fruta com pérolas — 5 sabores.</p></div><div class="dots"></div><div class="price">€4,20</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Saké" data-en="Sake">Saké</h3><p class="i18n" data-pt="Quente ou frio." data-en="Hot or cold.">Quente ou frio.</p></div><div class="dots"></div><div class="price">€5,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Chá do dia" data-en="Tea of the day">Chá do dia</h3></div><div class="dots"></div><div class="price">€2,50</div></div>
+      <div class="item reveal-up"><div class="n"><h3 class="i18n" data-pt="Café" data-en="Coffee">Café</h3></div><div class="dots"></div><div class="price">€1,20</div></div>
+    </div>
+  </section>
+
+  <div class="disclaimer reveal-up">
+    <b class="i18n" data-pt="Nota:" data-en="Note:">Nota:</b>
+    <span class="i18n" data-pt="menu ilustrativo, baseado na carta do restaurante. Pratos e preços podem variar — confirme as opções do dia connosco. Para alergias e intolerâncias, fale com a nossa equipa." data-en="illustrative menu, based on the restaurant's carte. Dishes and prices may vary — please confirm the day's options with us. For allergies and intolerances, speak with our team.">menu ilustrativo, baseado na carta do restaurante. Pratos e preços podem variar — confirme as opções do dia connosco. Para alergias e intolerâncias, fale com a nossa equipa.</span>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbrand">Umami <span>Don</span></div>
+    <div class="fmeta">Rua dos Aranhas 16 · 9000-044 Funchal · Madeira</div>
+    <div class="fmeta"><a href="tel:+351291605110">+351 291 605 110</a></div>
+    <a href="index.html#visitar" class="btn i18n" data-pt="Reservar mesa" data-en="Book a table">Reservar mesa</a>
+  </div>
+</footer>
+
+<script>
+  const nodes=[...document.querySelectorAll('.i18n')];
+  function setLang(l){document.documentElement.lang=l==='en'?'en':'pt-PT';nodes.forEach(n=>{const v=n.getAttribute('data-'+l);if(v!=null)n.innerHTML=v;});}
+  try{if(localStorage.getItem('umami_lang')==='en')setLang('en');}catch(e){}
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.reveal-up').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
